@@ -1,0 +1,35 @@
+CREATE DATABASE covid_management;
+USE covid_management;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('admin','user') NOT NULL DEFAULT 'user'
+);
+
+CREATE TABLE vaccine_stock (
+    center_id INT AUTO_INCREMENT PRIMARY KEY,
+    center_name VARCHAR(100) UNIQUE NOT NULL,
+    available_doses INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE slots (
+    slot_id INT AUTO_INCREMENT PRIMARY KEY,
+    center_id INT NOT NULL,
+    slot_date DATE NOT NULL,
+    available_slots INT NOT NULL,
+    FOREIGN KEY (center_id) REFERENCES vaccine_stock(center_id)
+);
+
+CREATE TABLE vaccination_records (
+    record_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    dose_number TINYINT NOT NULL,
+    vaccination_date DATE NOT NULL,
+    center_id INT NOT NULL,
+    time_slot VARCHAR(20) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (center_id) REFERENCES vaccine_stock(center_id)
+);
