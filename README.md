@@ -21,7 +21,7 @@ A C++ and sql based application to manage COVID-19 vaccination centers, vaccine 
 - **MySQL Connector/C++**: To connect C++ with MySQL database.
 - **File I/O**: Generate receipt text files for appointments.
 
-  ##sample sql data for insertion
+### sample sql data for insertion
   -- Create an admin account
 INSERT INTO users (name, username, password, role)
 VALUES ('System Admin','admin','admin123','admin');
